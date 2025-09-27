@@ -1,0 +1,15 @@
+artifact_uri: file:///Users/machinelearningzuu/Dropbox/Zuu Crew/Courses/Building Production-Ready
+  Machine Learning Systems/Codes/Week 08/mlruns/385251920363576305/89107467dfa04a40883a52c2a0d2f5c7/artifacts
+end_time: 1757875964080
+entry_point_name: ''
+experiment_id: '385251920363576305'
+lifecycle_stage: active
+run_id: 89107467dfa04a40883a52c2a0d2f5c7
+run_name: streaming inference | 2025-09-15 00:22:43
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1757875963829
+status: 3
+tags: []
+user_id: machinelearningzuu

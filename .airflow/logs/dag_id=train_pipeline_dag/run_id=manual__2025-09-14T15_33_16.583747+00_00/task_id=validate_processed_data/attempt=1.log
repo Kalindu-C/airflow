@@ -1,0 +1,27 @@
+[2025-09-14T21:03:23.740+0530] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2025-09-14T21:03:23.744+0530] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: train_pipeline_dag.validate_processed_data manual__2025-09-14T15:33:16.583747+00:00 [queued]>
+[2025-09-14T21:03:23.745+0530] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: train_pipeline_dag.validate_processed_data manual__2025-09-14T15:33:16.583747+00:00 [queued]>
+[2025-09-14T21:03:23.745+0530] {taskinstance.py:2884} INFO - Starting attempt 1 of 1
+[2025-09-14T21:03:23.749+0530] {taskinstance.py:2907} INFO - Executing <Task(PythonOperator): validate_processed_data> on 2025-09-14 15:33:16.583747+00:00
+[2025-09-14T21:03:23.752+0530] {standard_task_runner.py:72} INFO - Started process 29421 to run task
+[2025-09-14T21:03:23.760+0530] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'train_pipeline_dag', 'validate_processed_data', 'manual__2025-09-14T15:33:16.583747+00:00', '--job-id', '69', '--raw', '--subdir', 'DAGS_FOLDER/train_pipeline_dag.py', '--cfg-path', '/var/folders/b5/fr4bwywx1hl34z7s66ljm40r0000gn/T/tmpq5ueu__m']
+[2025-09-14T21:03:23.760+0530] {standard_task_runner.py:105} INFO - Job 69: Subtask validate_processed_data
+[2025-09-14T21:03:23.778+0530] {task_command.py:467} INFO - Running <TaskInstance: train_pipeline_dag.validate_processed_data manual__2025-09-14T15:33:16.583747+00:00 [running]> on host 192.168.1.7
+[2025-09-14T21:03:23.801+0530] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='zuu-crew' AIRFLOW_CTX_DAG_ID='train_pipeline_dag' AIRFLOW_CTX_TASK_ID='validate_processed_data' AIRFLOW_CTX_EXECUTION_DATE='2025-09-14T15:33:16.583747+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-09-14T15:33:16.583747+00:00'
+[2025-09-14T21:03:23.801+0530] {logging_mixin.py:190} INFO - Task instance is in running state
+[2025-09-14T21:03:23.801+0530] {logging_mixin.py:190} INFO -  Previous state of the Task instance: queued
+[2025-09-14T21:03:23.801+0530] {logging_mixin.py:190} INFO - Current task name:validate_processed_data state:running start_date:2025-09-14 15:33:23.744147+00:00
+[2025-09-14T21:03:23.802+0530] {logging_mixin.py:190} INFO - Dag name:train_pipeline_dag and current dag run status:running
+[2025-09-14T21:03:23.802+0530] {taskinstance.py:740} INFO - ::endgroup::
+[2025-09-14T21:03:23.802+0530] {airflow_tasks.py:73} INFO - Validating processed data at: /Users/machinelearningzuu/Dropbox/Zuu Crew/Courses/Building Production-Ready Machine Learning Systems/Live Classes/Week 08/data/processed/imputed.csv
+[2025-09-14T21:03:23.802+0530] {airflow_tasks.py:92} INFO - ✅ Processed data validation passed: 56 bytes
+[2025-09-14T21:03:23.803+0530] {python.py:240} INFO - Done. Returned value was: {'status': 'success', 'file_path': '/Users/machinelearningzuu/Dropbox/Zuu Crew/Courses/Building Production-Ready Machine Learning Systems/Live Classes/Week 08/data/processed/imputed.csv', 'file_size_bytes': 56, 'message': 'Processed data file exists and has content'}
+[2025-09-14T21:03:23.806+0530] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2025-09-14T21:03:23.806+0530] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=train_pipeline_dag, task_id=validate_processed_data, run_id=manual__2025-09-14T15:33:16.583747+00:00, execution_date=20250914T153316, start_date=20250914T153323, end_date=20250914T153323
+[2025-09-14T21:03:23.809+0530] {logging_mixin.py:190} INFO - Task instance in success state
+[2025-09-14T21:03:23.809+0530] {logging_mixin.py:190} INFO -  Previous state of the Task instance: running
+[2025-09-14T21:03:23.809+0530] {logging_mixin.py:190} INFO - Dag name:train_pipeline_dag queued_at:2025-09-14 15:33:16.594973+00:00
+[2025-09-14T21:03:23.810+0530] {logging_mixin.py:190} INFO - Task hostname:192.168.1.7 operator:PythonOperator
+[2025-09-14T21:03:23.821+0530] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2025-09-14T21:03:23.827+0530] {taskinstance.py:3924} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2025-09-14T21:03:23.827+0530] {local_task_job_runner.py:245} INFO - ::endgroup::

@@ -86,4 +86,15 @@ tasks:
       - Update configuration to support both sklearn and PySpark
       - Update training pipeline for end-to-end PySpark MLlib support
       - Maintain backward compatibility with scikit-learn
+
+  - id: 10
+    description: Apache Airflow orchestration integration
+    status: DONE
+    dependencies: [7, 9]
+    subtasks:
+      - Create Airflow DAGs for data pipeline, training, and inference
+      - Add Airflow dependencies and configuration
+      - Create comprehensive Makefile commands
+      - Add production-ready workflow orchestration
+      - Create Airflow documentation and setup guide
 ```

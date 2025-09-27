@@ -1,0 +1,15 @@
+artifact_uri: file:///Users/machinelearningzuu/Dropbox/Zuu Crew/Courses/Building Production-Ready
+  Machine Learning Systems/Codes/Week 08/mlruns/385251920363576305/fdb40d7f925240539e53f5e05b1f7776/artifacts
+end_time: 1757858932196
+entry_point_name: ''
+experiment_id: '385251920363576305'
+lifecycle_stage: active
+run_id: fdb40d7f925240539e53f5e05b1f7776
+run_name: data pipeline pyspark | 2025-09-14 19:38:52
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1757858932171
+status: 3
+tags: []
+user_id: machinelearningzuu

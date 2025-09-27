@@ -1,4 +1,7 @@
-.PHONY: all clean install setup-dirs train-pipeline data-pipeline streaming-inference run-all help
+SHELL := /usr/bin/env bash
+.ONESHELL:
+
+.PHONY: all clean install setup-dirs train-pipeline data-pipeline streaming-inference run-all help re-run-all
 
 # Default Python interpreter
 PYTHON = python
@@ -22,10 +25,22 @@ help:
 	@echo "  make run-all             - Run all pipelines in sequence"
 	@echo "  make clean               - Clean up artifacts"
 	@echo "  make airflow-init        - Initialize Apache Airflow"
+	@echo "  make airflow-standalone  - Start Airflow in standalone mode"
 	@echo "  make airflow-start       - Start Airflow webserver and scheduler"
 	@echo "  make airflow-webserver   - Start Airflow webserver only"
 	@echo "  make airflow-scheduler   - Start Airflow scheduler only"
 	@echo "  make airflow-dags-list   - List all available DAGs"
+	@echo "  make airflow-test-data-pipeline    - Test data pipeline DAG"
+	@echo "  make airflow-test-training-pipeline - Test training pipeline DAG"
+	@echo "  make airflow-test-inference-pipeline - Test inference pipeline DAG"
+	@echo "  make airflow-clean       - Clean Airflow database and logs"
+	@echo "  make airflow-delete-dags - Delete all DAGs from Airflow UI"
+	@echo "  make airflow-kill        - Kill all running Airflow processes"
+	@echo "  make airflow-trigger-all - Trigger all DAGs manually for testing"
+	@echo "  make airflow-generate-graphs - Generate DAG graph visualizations"
+	@echo "  make airflow-health      - Check Airflow health status"
+	@echo "  make airflow-clear-stuck - Clear stuck/long-running tasks"
+	@echo "  make airflow-reset       - Reset Airflow database and fix login issues"
 
 # Install project dependencies and set up environment
 install:
@@ -140,7 +155,7 @@ airflow-init: ## Initialize Apache Airflow
 	pip install apache-airflow-providers-apache-spark && \
 	airflow db migrate && \
 	airflow users create -u admin -p admin -r Admin -e admin@example.com -f Admin -l User && \
-	mkdir -p .airflow/dags && cp dags/* .airflow/dags/
+	mkdir -p .airxdags && find dags -name "*.py" -exec cp {} .airflow/dags/ \;
 	@echo "Airflow initialized successfully!"
 
 airflow-webserver: ## Start Airflow webserver
@@ -156,10 +171,19 @@ airflow-scheduler: ## Start Airflow scheduler
 	airflow scheduler
 
 airflow-start: ## Start Airflow in standalone mode (simpler for local dev)
+	@echo "Checking for port conflicts..."
+	@if lsof -ti:8080,8793,8794 >/dev/null 2>&1; then \
+		echo "⚠️  Airflow ports are in use. Cleaning up first..."; \
+		$(MAKE) airflow-kill; \
+		sleep 3; \
+	fi
+	@echo "Ensuring DAGs are copied..."
+	@find dags -name "*.py" -exec cp {} .airflow/dags/ \; 2>/dev/null || true
 	@echo "Starting Airflow in standalone mode..."
 	@echo "Webserver will be available at http://localhost:8080"
 	@echo "Login with: admin / admin"
 	@export AIRFLOW_HOME="$(shell pwd)/.airflow" && \
+	export PYTHONWARNINGS="ignore::DeprecationWarning" && \
 	source $(VENV) && \
 	airflow standalone
 
@@ -168,7 +192,9 @@ airflow-start-separate: ## Start Airflow webserver and scheduler separately
 	@echo "Webserver will be available at http://localhost:8080"
 	@echo "Login with: admin / admin"
 	@export AIRFLOW_HOME="$(shell pwd)/.airflow" && \
+	export PYTHONWARNINGS="ignore::DeprecationWarning" && \
 	source $(VENV) && \
+	trap "kill 0" INT TERM EXIT && \
 	airflow webserver --port 8080 & \
 	airflow scheduler
 
@@ -181,20 +207,23 @@ airflow-dags-list: ## List all available DAGs
 airflow-test-data-pipeline: ## Test data pipeline DAG
 	@echo "Testing data pipeline DAG..."
 	@export AIRFLOW_HOME="$(shell pwd)/.airflow" && \
+	export PYTHONWARNINGS="ignore::DeprecationWarning" && \
 	source $(VENV) && \
-	airflow tasks test data_pipeline_dag run_data_pipeline_bash 2025-01-01
+	airflow tasks test data_pipeline_dag run_data_pipeline 2025-01-01
 
 airflow-test-training-pipeline: ## Test training pipeline DAG
 	@echo "Testing training pipeline DAG..."
 	@export AIRFLOW_HOME="$(shell pwd)/.airflow" && \
+	export PYTHONWARNINGS="ignore::DeprecationWarning" && \
 	source $(VENV) && \
 	airflow tasks test training_pipeline_dag run_training_pipeline 2025-01-01
 
 airflow-test-inference-pipeline: ## Test inference pipeline DAG
 	@echo "Testing inference pipeline DAG..."
 	@export AIRFLOW_HOME="$(shell pwd)/.airflow" && \
+	export PYTHONWARNINGS="ignore::DeprecationWarning" && \
 	source $(VENV) && \
-	airflow tasks test streaming_inference_dag run_single_inference 2025-01-01
+	airflow tasks test inference_dag run_inference_pipeline 2025-01-01
 
 airflow-clean: ## Clean Airflow database and logs
 	@echo "Cleaning Airflow database and logs..."
@@ -218,4 +247,119 @@ airflow-delete-dags: ## Delete all DAGs from Airflow UI (removes example DAGs to
 	@echo "To re-add your project DAGs, run: cp dags/* .airflow/dags/"
 	@echo "To start Airflow without example DAGs, run: make airflow-standalone"
 
+airflow-kill: ## Kill all running Airflow processes and free ports
+	@echo "Killing all Airflow processes..."
+	@pkill -f airflow || echo "No Airflow processes found"
+	@sleep 2
+	@echo "Force killing any remaining Airflow processes..."
+	@pkill -9 -f airflow || echo "No remaining processes"
+	@sleep 1
+	@echo "Freeing Airflow ports (8080, 8793, 8794)..."
+	@lsof -ti:8080,8793,8794 | xargs kill -9 2>/dev/null || echo "No processes using Airflow ports"
+	@sleep 1
+	@echo "Cleaning up PID files..."
+	@rm -f .airflow/airflow-webserver.pid .airflow/airflow-scheduler.pid .airflow/airflow-triggerer.pid
+	@echo "All Airflow processes killed and ports freed successfully!"
+
+airflow-trigger-all: ## Trigger all DAGs manually for testing
+	@echo "Triggering all DAGs..."
+	@export AIRFLOW_HOME="$(shell pwd)/.airflow" && \
+	export PYTHONWARNINGS="ignore::DeprecationWarning" && \
+	source $(VENV) && \
+	echo "Triggering data pipeline..." && \
+	airflow dags trigger data_pipeline_dag && \
+	echo "Triggering training pipeline..." && \
+	airflow dags trigger training_pipeline_dag && \
+	echo "Triggering inference pipeline..." && \
+	airflow dags trigger inference_dag
+	@echo "✅ All DAGs triggered! Check the Web UI at http://localhost:8080"
+
+airflow-health: ## Check Airflow health status
+	@echo "Checking Airflow health status..."
+	@curl -s http://localhost:8080/health | python -m json.tool || echo "❌ Airflow not responding"
+	@echo ""
+	@echo "Checking running processes..."
+	@ps aux | grep airflow | grep -v grep || echo "❌ No Airflow processes found"
+
+airflow-reset: ## Reset Airflow database and fix login issues
+	@echo "Resetting Airflow database and fixing login issues..."
+	@$(MAKE) airflow-kill
+	@echo "Removing old database and logs..."
+	@rm -rf .airflow/airflow.db .airflow/logs/*
+	@find . -path "./.venv" -prune -o -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+	@find . -path "./.venv" -prune -o -name "*.pyc" -delete 2>/dev/null || true
+	@echo "Reinitializing database..."
+	@export AIRFLOW_HOME="$(shell pwd)/.airflow" && \
+	export PYTHONWARNINGS="ignore::DeprecationWarning" && \
+	source $(VENV) && \
+	airflow db migrate
+	@echo "Creating admin user..."
+	@export AIRFLOW_HOME="$(shell pwd)/.airflow" && \
+	export PYTHONWARNINGS="ignore::DeprecationWarning" && \
+	source $(VENV) && \
+	airflow users create -u admin -f Admin -l User -p admin -r Admin -e admin@example.com
+	@echo "Copying DAGs..."
+	@find dags -name "*.py" -exec cp {} .airflow/dags/ \;
+	@echo "✓ Airflow reset complete! Login: admin/admin"
+	@echo "Start with: make airflow-standalone"
+
 	@echo "Airflow cleaned successfully!"
+
+re-run-all: ## 🔄 Complete reset: kill processes, clean everything, restart fresh
+	@echo "🔄 Starting complete system reset and restart..."
+	@echo "=================================================="
+	@echo "Step 1/6: Killing all Airflow processes..."
+	@$(MAKE) airflow-kill
+	@echo ""
+	@echo "Step 2/6: Cleaning database, logs, and Python cache files..."
+	@rm -rf .airflow/airflow.db .airflow/logs/* .airflow/dags/* 2>/dev/null || true
+	@find . -path "./.venv" -prune -o -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
+	@find . -path "./.venv" -prune -o -name "*.pyc" -delete 2>/dev/null || true
+	@echo "✅ Database, logs, and Python cache files cleaned"
+	@echo ""
+	@echo "Step 3/6: Reinitializing Airflow database..."
+	@export AIRFLOW_HOME="$(shell pwd)/.airflow" && \
+	export PYTHONWARNINGS="ignore::DeprecationWarning" && \
+	source $(VENV) && \
+	airflow db migrate
+	@echo "✅ Database reinitialized"
+	@echo ""
+	@echo "Step 4/6: Creating admin user..."
+	@export AIRFLOW_HOME="$(shell pwd)/.airflow" && \
+	export PYTHONWARNINGS="ignore::DeprecationWarning" && \
+	source $(VENV) && \
+	airflow users create -u admin -f Admin -l User -p admin -r Admin -e admin@example.com 2>/dev/null || echo "Admin user already exists"
+	@echo "✅ Admin user ready (admin/admin)"
+	@echo ""
+	@echo "Step 5/6: Copying fresh DAGs..."
+	@find dags -name "*.py" -exec cp {} .airflow/dags/ \;
+	@echo "✅ DAGs copied:"
+	@ls -la .airflow/dags/*.py
+	@echo ""
+	@echo "Step 6/6: Starting Airflow in standalone mode..."
+	@echo "🚀 Starting Airflow standalone..."
+	@export AIRFLOW_HOME="$(shell pwd)/.airflow" && \
+	export PYTHONWARNINGS="ignore::DeprecationWarning" && \
+	export PYTHONPATH="$(shell pwd):$$PYTHONPATH" && \
+	source $(VENV) && \
+	echo "=== ENVIRONMENT READY ===" && \
+	echo "AIRFLOW_HOME: $$AIRFLOW_HOME" && \
+	echo "PYTHONPATH: $$PYTHONPATH" && \
+	echo "=== STARTING AIRFLOW STANDALONE ===" && \
+	echo "🌐 Web UI will be available at: http://localhost:8080" && \
+	echo "🔑 Login: admin / admin" && \
+	echo "📊 DAGs: data_pipeline_dag (5min), training_pipeline_dag (daily), inference_dag (1min)" && \
+	echo "=== AIRFLOW STARTING... ===" && \
+	airflow standalone &
+	@echo ""
+	@echo "=================================================="
+	@echo "✅ COMPLETE RESET AND RESTART FINISHED!"
+	@echo "🌐 Web UI: http://localhost:8080"
+	@echo "🔑 Login: admin / admin"
+	@echo "📊 Scheduling:"
+	@echo "   - Data Pipeline: Every 5 minutes"
+	@echo "   - Training Pipeline: Daily at 1 AM IST"
+	@echo "   - Inference Pipeline: Every minute"
+	@echo "=================================================="
+	@echo "💡 Use 'make airflow-kill' to stop all processes"
+	@echo "💡 Use 'make airflow-health' to check status"

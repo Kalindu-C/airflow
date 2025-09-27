@@ -1,0 +1,15 @@
+artifact_uri: file:///Users/machinelearningzuu/Dropbox/Zuu Crew/Courses/Building Production-Ready
+  Machine Learning Systems/Codes/Week 08/mlruns/385251920363576305/7eb14bfde44b4bd8be78725111facd7d/artifacts
+end_time: null
+entry_point_name: ''
+experiment_id: '385251920363576305'
+lifecycle_stage: active
+run_id: 7eb14bfde44b4bd8be78725111facd7d
+run_name: training pipeline | 2025-09-14 21:03:30
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1757864010744
+status: 1
+tags: []
+user_id: machinelearningzuu

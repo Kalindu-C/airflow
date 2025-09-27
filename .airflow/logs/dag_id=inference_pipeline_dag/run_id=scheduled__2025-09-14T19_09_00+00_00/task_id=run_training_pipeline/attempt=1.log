@@ -1,0 +1,109 @@
+[2025-09-15T00:40:11.933+0530] {local_task_job_runner.py:123} INFO - ::group::Pre task execution logs
+[2025-09-15T00:40:11.939+0530] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: inference_pipeline_dag.run_training_pipeline scheduled__2025-09-14T19:09:00+00:00 [queued]>
+[2025-09-15T00:40:11.940+0530] {taskinstance.py:2631} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: inference_pipeline_dag.run_training_pipeline scheduled__2025-09-14T19:09:00+00:00 [queued]>
+[2025-09-15T00:40:11.941+0530] {taskinstance.py:2884} INFO - Starting attempt 1 of 1
+[2025-09-15T00:40:11.943+0530] {taskinstance.py:2907} INFO - Executing <Task(PythonOperator): run_training_pipeline> on 2025-09-14 19:09:00+00:00
+[2025-09-15T00:40:11.946+0530] {standard_task_runner.py:72} INFO - Started process 53928 to run task
+[2025-09-15T00:40:11.952+0530] {standard_task_runner.py:104} INFO - Running: ['airflow', 'tasks', 'run', 'inference_pipeline_dag', 'run_training_pipeline', 'scheduled__2025-09-14T19:09:00+00:00', '--job-id', '534', '--raw', '--subdir', 'DAGS_FOLDER/inference_pipeline_dag.py', '--cfg-path', '/var/folders/b5/fr4bwywx1hl34z7s66ljm40r0000gn/T/tmp_jixl_ft']
+[2025-09-15T00:40:11.953+0530] {standard_task_runner.py:105} INFO - Job 534: Subtask run_training_pipeline
+[2025-09-15T00:40:11.974+0530] {task_command.py:467} INFO - Running <TaskInstance: inference_pipeline_dag.run_training_pipeline scheduled__2025-09-14T19:09:00+00:00 [running]> on host 192.168.1.7
+[2025-09-15T00:40:11.993+0530] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='zuu-crew' AIRFLOW_CTX_DAG_ID='inference_pipeline_dag' AIRFLOW_CTX_TASK_ID='run_training_pipeline' AIRFLOW_CTX_EXECUTION_DATE='2025-09-14T19:09:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-09-14T19:09:00+00:00'
+[2025-09-15T00:40:11.993+0530] {logging_mixin.py:190} INFO - Task instance is in running state
+[2025-09-15T00:40:11.993+0530] {logging_mixin.py:190} INFO -  Previous state of the Task instance: queued
+[2025-09-15T00:40:11.994+0530] {logging_mixin.py:190} INFO - Current task name:run_training_pipeline state:running start_date:2025-09-14 19:10:11.939507+00:00
+[2025-09-15T00:40:11.994+0530] {logging_mixin.py:190} INFO - Dag name:inference_pipeline_dag and current dag run status:running
+[2025-09-15T00:40:11.994+0530] {taskinstance.py:740} INFO - ::endgroup::
+[2025-09-15T00:40:12.867+0530] {airflow_tasks.py:381} INFO - Starting inference pipeline: artifacts/models/airflow_spark_random_forest_model
+[2025-09-15T00:40:12.868+0530] {streaming_inference_pipeline.py:29} INFO - Initializing global inference system...
+[2025-09-15T00:40:12.868+0530] {streaming_inference_pipeline.py:30} INFO - 
+================================================================================
+[2025-09-15T00:40:12.868+0530] {streaming_inference_pipeline.py:31} INFO - INITIALIZING STREAMING INFERENCE SYSTEM
+[2025-09-15T00:40:12.868+0530] {streaming_inference_pipeline.py:32} INFO - ================================================================================
+[2025-09-15T00:40:12.868+0530] {streaming_inference_pipeline.py:36} INFO - Creating ModelInference instance...
+[2025-09-15T00:40:12.868+0530] {model_inference.py:58} INFO - 
+============================================================
+[2025-09-15T00:40:12.868+0530] {model_inference.py:59} INFO - INITIALIZING MODEL INFERENCE
+[2025-09-15T00:40:12.868+0530] {model_inference.py:60} INFO - ============================================================
+[2025-09-15T00:40:12.869+0530] {model_inference.py:72} INFO - Model Path: artifacts/models/airflow_spark_random_forest_model
+[2025-09-15T00:40:12.869+0530] {model_inference.py:73} INFO - Processing Engine: Pandas
+[2025-09-15T00:40:12.869+0530] {model_inference.py:96} INFO - Loading trained model...
+[2025-09-15T00:40:12.869+0530] {model_inference.py:109} INFO - Detected PySpark model directory
+[2025-09-15T00:40:14.663+0530] {spark_session.py:58} INFO - ✓ SparkSession created/retrieved: ChurnPredictionPipeline
+[2025-09-15T00:40:14.663+0530] {spark_session.py:59} INFO -   • Spark Version: 4.0.1
+[2025-09-15T00:40:14.663+0530] {spark_session.py:60} INFO -   • Master: local[*]
+[2025-09-15T00:40:14.664+0530] {spark_session.py:61} INFO -   • Default Parallelism: 10
+[2025-09-15T00:40:18.414+0530] {model_inference.py:118} INFO - ✓ PySpark model loaded successfully
+[2025-09-15T00:40:18.414+0530] {model_inference.py:130} INFO -   • Model Type: PipelineModel
+[2025-09-15T00:40:18.414+0530] {model_inference.py:131} INFO -   • Load Time: 5.55 seconds
+[2025-09-15T00:40:18.422+0530] {model_inference.py:81} INFO - ✓ Model inference system initialized successfully
+[2025-09-15T00:40:18.422+0530] {model_inference.py:82} INFO - ============================================================
+
+[2025-09-15T00:40:18.423+0530] {streaming_inference_pipeline.py:40} INFO - Loading encoders from: artifacts/encode
+[2025-09-15T00:40:18.423+0530] {model_inference.py:148} INFO - 
+==================================================
+[2025-09-15T00:40:18.423+0530] {model_inference.py:149} INFO - LOADING FEATURE ENCODERS
+[2025-09-15T00:40:18.423+0530] {model_inference.py:150} INFO - ==================================================
+[2025-09-15T00:40:18.423+0530] {model_inference.py:163} INFO - Found 2 encoder files
+[2025-09-15T00:40:18.424+0530] {model_inference.py:173} INFO -   ✓ Loaded encoder for 'Gender': 3 mappings
+[2025-09-15T00:40:18.424+0530] {model_inference.py:173} INFO -   ✓ Loaded encoder for 'Geography': 3 mappings
+[2025-09-15T00:40:18.424+0530] {model_inference.py:175} INFO - ✓ All encoders loaded successfully
+[2025-09-15T00:40:18.424+0530] {model_inference.py:176} INFO - ==================================================
+
+[2025-09-15T00:40:18.425+0530] {streaming_inference_pipeline.py:43} INFO - ✓ Streaming inference system initialized successfully
+[2025-09-15T00:40:18.434+0530] {mlflow_utils.py:38} INFO - Using existing MLflow experiment: Zuu Crew Churn Analysis (ID: 385251920363576305)
+[2025-09-15T00:40:18.611+0530] {mlflow_utils.py:67} INFO - Started MLflow run: streaming inference | 2025-09-15 00:40:18 (ID: 3297cee69f19454b943f52d8251e76e7)
+[2025-09-15T00:40:18.611+0530] {logging_mixin.py:190} INFO - 🎯 MLflow Run Name: streaming inference | 2025-09-15 00:40:18
+[2025-09-15T00:40:18.611+0530] {streaming_inference_pipeline.py:62} INFO - ✓ Inference tracking run started
+[2025-09-15T00:40:18.612+0530] {streaming_inference_pipeline.py:63} INFO - ================================================================================
+
+[2025-09-15T00:40:18.612+0530] {streaming_inference_pipeline.py:66} INFO - 
+======================================================================
+[2025-09-15T00:40:18.612+0530] {streaming_inference_pipeline.py:67} INFO - STREAMING INFERENCE REQUEST
+[2025-09-15T00:40:18.612+0530] {streaming_inference_pipeline.py:68} INFO - ======================================================================
+[2025-09-15T00:40:18.612+0530] {streaming_inference_pipeline.py:69} INFO - Processing inference request...
+[2025-09-15T00:40:18.612+0530] {streaming_inference_pipeline.py:70} INFO - Input data keys: ['CreditScore', 'Geography', 'Gender', 'Age', 'Tenure', 'Balance', 'NumOfProducts', 'HasCrCard', 'IsActiveMember', 'EstimatedSalary']
+[2025-09-15T00:40:18.612+0530] {model_inference.py:325} INFO - 
+============================================================
+[2025-09-15T00:40:18.612+0530] {model_inference.py:326} INFO - MAKING PREDICTION
+[2025-09-15T00:40:18.612+0530] {model_inference.py:327} INFO - ============================================================
+[2025-09-15T00:40:18.612+0530] {model_inference.py:196} INFO - 
+==================================================
+[2025-09-15T00:40:18.613+0530] {model_inference.py:197} INFO - PREPROCESSING INPUT DATA
+[2025-09-15T00:40:18.613+0530] {model_inference.py:198} INFO - ==================================================
+[2025-09-15T00:40:18.614+0530] {model_inference.py:207} INFO - ✓ Input data converted to DataFrame: (1, 10)
+[2025-09-15T00:40:18.614+0530] {model_inference.py:208} INFO -   • Input features: ['CreditScore', 'Geography', 'Gender', 'Age', 'Tenure', 'Balance', 'NumOfProducts', 'HasCrCard', 'IsActiveMember', 'EstimatedSalary']
+[2025-09-15T00:40:18.614+0530] {model_inference.py:212} INFO - Applying feature encoders...
+[2025-09-15T00:40:18.615+0530] {model_inference.py:218} INFO -   ✓ Encoded 'Gender': Male → 0
+[2025-09-15T00:40:18.615+0530] {model_inference.py:218} INFO -   ✓ Encoded 'Geography': Spain → 2
+[2025-09-15T00:40:18.615+0530] {model_inference.py:226} INFO - Applying feature binning for CreditScore...
+[2025-09-15T00:40:18.616+0530] {model_inference.py:251} INFO -   ✓ CreditScore binned: 650 → Fair
+[2025-09-15T00:40:18.616+0530] {model_inference.py:257} INFO - Applying ordinal encoding for CreditScoreBins...
+[2025-09-15T00:40:18.616+0530] {model_inference.py:276} INFO -   ✓ CreditScoreBins encoded: Fair → 1
+[2025-09-15T00:40:18.617+0530] {model_inference.py:301} INFO - ✓ Preprocessing completed - Final shape: (1, 10)
+[2025-09-15T00:40:18.617+0530] {model_inference.py:302} INFO -   • Final features (reordered): ['Age', 'Tenure', 'NumOfProducts', 'HasCrCard', 'IsActiveMember', 'Geography', 'Gender', 'CreditScoreBins', 'Balance', 'EstimatedSalary']
+[2025-09-15T00:40:18.617+0530] {model_inference.py:303} INFO - ==================================================
+
+[2025-09-15T00:40:18.617+0530] {model_inference.py:342} INFO - Generating predictions...
+[2025-09-15T00:40:18.771+0530] {model_inference.py:373} INFO - ✓ Prediction completed:
+[2025-09-15T00:40:18.771+0530] {model_inference.py:374} INFO -   • Raw Prediction: 0
+[2025-09-15T00:40:18.771+0530] {model_inference.py:375} INFO -   • Raw Probability: 0.2179
+[2025-09-15T00:40:18.772+0530] {model_inference.py:376} INFO -   • Final Status: Retain
+[2025-09-15T00:40:18.773+0530] {model_inference.py:377} INFO -   • Confidence: 21.79%
+[2025-09-15T00:40:18.773+0530] {model_inference.py:378} INFO - ============================================================
+
+[2025-09-15T00:40:18.785+0530] {streaming_inference_pipeline.py:91} INFO - ✓ Streaming inference completed successfully
+[2025-09-15T00:40:18.786+0530] {streaming_inference_pipeline.py:92} INFO - Result: {'Status': 'Retain', 'Confidence': '21.79%'}
+[2025-09-15T00:40:18.786+0530] {streaming_inference_pipeline.py:93} INFO - Inference time: 162.07ms
+[2025-09-15T00:40:18.787+0530] {streaming_inference_pipeline.py:94} INFO - ======================================================================
+[2025-09-15T00:40:18.789+0530] {mlflow_utils.py:239} INFO - Ended MLflow run
+[2025-09-15T00:40:18.789+0530] {airflow_tasks.py:392} INFO - ✓ Inference pipeline completed successfully
+[2025-09-15T00:40:18.790+0530] {python.py:240} INFO - Done. Returned value was: {'status': 'success', 'model_path': 'artifacts/models/airflow_spark_random_forest_model', 'prediction': {'Status': 'Retain', 'Confidence': '21.79%'}, 'sample_data': {'CreditScore': 650, 'Geography': 'Spain', 'Gender': 'Male', 'Age': 35, 'Tenure': 5, 'Balance': 50000.0, 'NumOfProducts': 2, 'HasCrCard': 1, 'IsActiveMember': 1, 'EstimatedSalary': 60000.0}, 'message': 'Inference pipeline completed successfully'}
+[2025-09-15T00:40:18.800+0530] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2025-09-15T00:40:18.802+0530] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=inference_pipeline_dag, task_id=run_training_pipeline, run_id=scheduled__2025-09-14T19:09:00+00:00, execution_date=20250914T190900, start_date=20250914T191011, end_date=20250914T191018
+[2025-09-15T00:40:18.807+0530] {logging_mixin.py:190} INFO - Task instance in success state
+[2025-09-15T00:40:18.807+0530] {logging_mixin.py:190} INFO -  Previous state of the Task instance: running
+[2025-09-15T00:40:18.807+0530] {logging_mixin.py:190} INFO - Dag name:inference_pipeline_dag queued_at:2025-09-14 19:10:01.892699+00:00
+[2025-09-15T00:40:18.807+0530] {logging_mixin.py:190} INFO - Task hostname:192.168.1.7 operator:PythonOperator
+[2025-09-15T00:40:18.828+0530] {local_task_job_runner.py:266} INFO - Task exited with return code 0
+[2025-09-15T00:40:18.835+0530] {taskinstance.py:3924} INFO - 0 downstream tasks scheduled from follow-on schedule check
+[2025-09-15T00:40:18.835+0530] {local_task_job_runner.py:245} INFO - ::endgroup::
